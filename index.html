@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salt’n Pepper Dark Advanced with Menu</title>
+<style>
+/* Base */
+body{margin:0;font-family:Arial,sans-serif;scroll-behavior:smooth;background:#000;color:#fff;}
+header{position:sticky;top:0;z-index:100;background:#111;display:flex;justify-content:space-between;align-items:center;padding:15px;border-bottom:1px solid #333;}
+header h1{font-size:1.8rem;color:#ff6b6b;}
+nav a{margin:0 10px;text-decoration:none;color:#fff;font-weight:bold;}
+#mobile-toggle{display:none;font-size:28px;background:none;border:none;cursor:pointer;}
+
+/* Hero Parallax */
+.hero{position:relative;height:70vh;overflow:hidden;perspective:1px;perspective-origin:0 0;}
+.slide{display:none;width:100%;height:100%;position:absolute;top:0;left:0;transition:opacity 1s;}
+.slide.active{display:block;}
+.slide img{width:100%;height:100%;object-fit:cover;transform:translateZ(-1px) scale(2);}
+.overlay-text{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;}
+.overlay-text h2{font-size:3rem;margin-bottom:10px;color:#ff6b6b;}
+.overlay-text p{font-size:1.5rem;margin-bottom:20px;color:#fff;}
+.hero-btn{padding:15px 30px;background:#ff6b6b;color:#fff;text-decoration:none;font-weight:bold;border-radius:5px;transition:0.3s;pointer-events:auto;}
+.hero-btn:hover{background:#ff4b4b;}
+
+/* Sections */
+.section{opacity:0;transform:translateY(50px);transition:all 1s ease-out;}
+.section.visible{opacity:1;transform:translateY(0);}
+.about,.branches,.menu,.contact,.cta{padding:50px 20px;text-align:center;}
+
+/* Branch Cards with Categories */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.card{position:relative;overflow:hidden;border-radius:10px;cursor:pointer;transition:transform 0.5s, box-shadow 0.3s;}
+.card img{width:100%;display:block;border-radius:10px;transition:transform 0.5s;filter:brightness(0.7);}
+.card-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;justify-content:center;align-items:center;opacity:0;transition:opacity 0.5s;}
+.card-text{color:#fff;text-align:center;transform:translateY(50px);opacity:0;transition:transform 0.5s,opacity 0.5s;}
+.card:hover img{transform:scale(1.1);}
+.card:hover .card-overlay{opacity:1;}
+.card:hover .card-text{transform:translateY(0);opacity:1;}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.5);}
+
+/* Category Labels */
+.category-label{position:absolute;top:10px;left:10px;background:#ff6b6b;color:#fff;padding:5px 10px;border-radius:5px;font-weight:bold;text-transform:uppercase;}
+
+/* Menu Section */
+.menu-tabs{text-align:center;margin-bottom:30px;}
+.menu-tabs button{padding:10px 20px;margin:5px;background:#ff6b6b;color:#fff;border:none;border-radius:5px;cursor:pointer;transition:0.3s;}
+.menu-tabs button.active{background:#ff4b4b;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.menu-item{background:#111;padding:15px;border-radius:10px;transition:0.3s;}
+.menu-item img{width:100%;border-radius:10px;filter:brightness(0.8);}
+.menu-item h4{margin:10px 0 5px 0;color:#ff6b6b;}
+.menu-item p{font-size:0.9rem;color:#ccc;margin:5px 0;}
+.menu-item span{font-weight:bold;color:#fff;}
+
+/* Call to Action Buttons */
+.cta button{padding:15px 30px;margin:10px;font-size:16px;cursor:pointer;border:none;border-radius:5px;background:#ff6b6b;color:#fff;transition:0.3s;}
+.cta button:hover{background:#ff4b4b;}
+
+/* Contact Section */
+.contact p{margin:5px 0;}
+
+/* Footer */
+.footer{background:#111;color:#fff;text-align:center;padding:20px;border-top:1px solid #333;}
+
+/* Responsive */
+@media(max-width:768px){
+  nav{flex-direction:column;display:none;background:#111;width:100%;text-align:center;}
+  #mobile-toggle{display:block;}
+}
+@media(max-width:480px){
+  .overlay-text h2{font-size:2rem;}
+  .overlay-text p{font-size:1rem;}
+  .hero-btn{padding:10px 20px;}
+  .cta button{width:80%;}
+  .menu-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <h1>Salt’n Pepper</h1>
+  <nav id="nav-menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#branches">Branches</a>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="mobile-toggle">☰</button>
+</header>
+
+<!-- Hero Parallax Slideshow -->
+<section class="hero" id="home">
+  <div class="slides">
+    <div class="slide active">
+      <img src="https://picsum.photos/id/1059/1200/500" alt="Slide1">
+      <div class="overlay-text"><h2>Delicious Meals</h2><p>Experience the finest dining</p><a href="#order" class="hero-btn">Order Now</a></div>
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1060/1200/500" alt="Slide2">
+      <div class="overlay-text"><h2>Fresh Ingredients</h2><p>Quality you can taste</p><a href="#order" class="hero-btn">Order Now</a></div>
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1061/1200/500" alt="Slide3">
+      <div class="overlay-text"><h2>Family Friendly</h2><p>Enjoy time with loved ones</p><a href="#order" class="hero-btn">Order Now</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about section" id="about">
+  <h3>About Us</h3>
+  <p>Salt’n Pepper serves delicious meals with quality service in a family-friendly environment. Our branches provide a consistent dining experience wherever you visit.</p>
+</section>
+
+<!-- Branches Section with Categories -->
+<section class="branches section" id="branches">
+  <h3>Our Branches</h3>
+  <div class="cards">
+    <div class="card">
+      <span class="category-label">Restaurant</span>
+      <img src="https://picsum.photos/id/101/400/300" alt="Branch1">
+      <div class="card-overlay"><div class="card-text"><h4>Faisalabad Branch</h4><p>4‑Kohinoor City</p><p>Tel:041‑8711404</p></div></div>
+    </div>
+    <div class="card">
+      <span class="category-label">Express</span>
+      <img src="https://picsum.photos/id/102/400/300" alt="Branch2">
+      <div class="card-overlay"><div class="card-text"><h4>Lahore Branch</h4><p>Main Boulevard</p><p>Tel:042‑1234567</p></div></div>
+    </div>
+    <div class="card">
+      <span class="category-label">Village</span>
+      <img src="https://picsum.photos/id/103/400/300" alt="Branch3">
+      <div class="card-overlay"><div class="card-text"><h4>Islamabad Branch</h4><p>Blue Area</p><p>Tel:051‑7654321</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu Section with Tabs -->
+<section class="menu section" id="menu">
+  <h3>Our Menu</h3>
+  <div class="menu-tabs">
+    <button class="tab-btn active" data-tab="restaurant">Restaurant</button>
+    <button class="tab-btn" data-tab="express">Express</button>
+    <button class="tab-btn" data-tab="village">Village</button>
+  </div>
+  <div class="menu-grids">
+    <!-- Restaurant Menu -->
+    <div class="menu-grid tab-content" id="restaurant">
+      <div class="menu-item"><img src="https://picsum.photos/id/200/300/200" alt=""><h4>Grilled Chicken</h4><p>Juicy grilled chicken with spices</p><span>$12</span></div>
+      <div class="menu-item"><img src="https://picsum.photos/id/201/300/200" alt=""><h4>Pasta Alfredo</h4><p>Creamy pasta with cheese</p><span>$10</span></div>
+    </div>
+    <!-- Express Menu -->
+    <div class="menu-grid tab-content" id="express" style="display:none;">
+      <div class="menu-item"><img src="https://picsum.photos/id/202/300/200" alt=""><h4>Burger</h4><p>Beef burger with fries</p><span>$8</span></div>
+      <div class="menu-item"><img src="https://picsum.photos/id/203/300/200" alt=""><h4>Pizza Slice</h4><p>Cheese pizza slice</p><span>$5</span></div>
+    </div>
+    <!-- Village Menu -->
+    <div class="menu-grid tab-content" id="village" style="display:none;">
+      <div class="menu-item"><img src="https://picsum.photos/id/204/300/200" alt=""><h4>BBQ Ribs</h4><p>Slow-cooked ribs</p><span>$15</span></div>
+      <div class="menu-item"><img src="https://picsum.photos/id/205/300/200" alt=""><h4>Steak</h4><p>Grilled steak with herbs</p><span>$20</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta section" id="order">
+  <button>Order Now</button>
+  <button>Get a Franchise</button>
+</section>
+
+<!-- Contact Section -->
+<section class="contact section" id="contact">
+  <h3>Contact Us</h3>
+  <p>Email: info@saltnpepper.com | Phone: 041‑8711404</p>
+  <p>Address: Multiple Branches across Pakistan</p>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>© 2026 Salt’n Pepper | All rights reserved</p>
+</footer>
+
+<script>
+// Mobile menu toggle
+const toggle = document.getElementById('mobile-toggle');
+const nav = document.getElementById('nav-menu');
+toggle.addEventListener('click', ()=>{nav.style.display=nav.style.display==='flex'?'none':'flex';});
+
+// Smooth scroll
+document.querySelectorAll('nav a').forEach(a=>{a.addEventListener('click', e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});});});
+
+// Hero Slideshow
+let slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+function showSlide(index){slides.forEach((s,i)=>s.classList.remove('active'));slides[index].classList.add('active');}
+function nextSlide(){currentSlide=(currentSlide+1)%slides.length;showSlide(currentSlide);}
+setInterval(nextSlide,4000);
+
+// Branch card overlay tap for mobile
+const cards = document.querySelectorAll('.card');
+cards.forEach(card=>{card.addEventListener('click',()=>{cards.forEach(c=>{if(c!==card)c.querySelector('.card-overlay').style.opacity=0;});const overlay=card.querySelector('.card-overlay');overlay.style.opacity=overlay.style.opacity==1?0:1;});});
+
+// Section animations
+const sections = document.querySelectorAll('.section');
+const observer = new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');}})},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+
+// Menu Tabs
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+tabButtons.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    tabButtons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    tabContents.forEach(c=>c.style.display='none');
+    document.getElementById(btn.getAttribute('data-tab')).style.display='grid';
+  });
+});
+</script>
+
+</body>
+</html>
